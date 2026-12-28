@@ -772,12 +772,12 @@ export function CharactersView({
       {/* Quick Connect Relationship Modal */}
       {pendingRel && (
         <div
-          className="fixed inset-0 z-50 bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-[70] bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setPendingRel(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] p-5 space-y-3"
+            className="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] space-y-3"
           >
             <h2 className="font-display text-lg font-semibold text-[#2A1F1A] dark:text-[#F5ECE4]">
               Jenis Hubungan

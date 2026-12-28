@@ -428,8 +428,14 @@ export function OverviewView({
 
       {/* Edit Metadata Modal */}
       {editingMeta && (
-        <div className="fixed inset-0 z-50 bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] p-6">
+        <div
+          className="fixed inset-0 z-[70] bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setEditingMeta(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]"
+          >
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl font-semibold text-[#2A1F1A] dark:text-[#F5ECE4]">
                 Edit Info Dunia
@@ -488,8 +494,14 @@ export function OverviewView({
 
       {/* Pin items to World Board Modal */}
       {editingBoard && (
-        <div className="fixed inset-0 z-50 bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full max-w-md max-h-[82vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] overflow-hidden">
+        <div
+          className="fixed inset-0 z-[70] bg-[#2A1F1A]/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setEditingBoard(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md max-h-[85dvh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#241C18] border border-[#E4D7C8] dark:border-[#3A2E28] overflow-hidden pb-safe"
+          >
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#EFE5D8] dark:border-[#342822]">
               <h2 className="font-display text-lg font-semibold text-[#2A1F1A] dark:text-[#F5ECE4]">
                 Sematkan ke Papan Dunia

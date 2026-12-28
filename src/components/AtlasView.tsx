@@ -1409,11 +1409,11 @@ export function AtlasView({
       {/* Add Pin Modal / Mobile Bottom Sheet */}
       {pendingPin && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4"
           onClick={() => setPendingPin(null)}
         >
           <div
-            className="w-full max-w-md rounded-t-2xl sm:rounded-2xl border-t sm:border border-[#E4D7C8] dark:border-[#3A2E28] bg-[#FFFDF9] dark:bg-[#241C18] p-5 sm:p-6 space-y-4 shadow-xl pb-safe"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border-t sm:border border-[#E4D7C8] dark:border-[#3A2E28] bg-[#FFFDF9] dark:bg-[#241C18] p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] space-y-4 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sm:hidden w-10 h-1 rounded-full bg-[#CBBBA8] dark:bg-[#4A3B32] mx-auto -mt-1" />
@@ -1508,7 +1508,7 @@ export function AtlasView({
       {/* Print for Book Modal / Mobile Bottom Sheet */}
       {showPrintModal && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
           onClick={() => setShowPrintModal(false)}
         >
           <div

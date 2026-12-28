@@ -110,7 +110,7 @@ export function WikiCardDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end bg-black/40 dark:bg-black/60"
+      className="fixed inset-0 z-[70] flex items-end md:items-stretch md:justify-end bg-black/40 dark:bg-black/60"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

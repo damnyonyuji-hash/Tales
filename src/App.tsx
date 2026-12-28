@@ -89,6 +89,35 @@ export default function App() {
   // Tutorial is opt-in via ? button (no blocking arrival popup)
   const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
+  const [inputFocused, setInputFocused] = useState(false);
+
+  // Hide floating mobile bottom dock while typing in forms/fields so it never covers inputs or submit buttons
+  useEffect(() => {
+    const isTextControl = (el: EventTarget | null): boolean => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (tag === 'INPUT') {
+        const type = ((el as HTMLInputElement).type || 'text').toLowerCase();
+        return !['checkbox', 'radio', 'range', 'color', 'file', 'button', 'submit', 'reset'].includes(type);
+      }
+      return el.isContentEditable;
+    };
+    const onFocusIn = (e: FocusEvent) => {
+      if (isTextControl(e.target)) setInputFocused(true);
+    };
+    const onFocusOut = () => {
+      window.setTimeout(() => {
+        setInputFocused(isTextControl(document.activeElement));
+      }, 60);
+    };
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -631,7 +660,7 @@ export default function App() {
       {/* Active Workspace Screen */}
       <div
         className={`flex-1 no-print ${
-          hideOuterChrome ? '' : 'pb-[calc(86px+env(safe-area-inset-bottom,0px))] lg:pb-0'
+          hideOuterChrome ? '' : 'pb-[calc(104px+env(safe-area-inset-bottom,0px))] lg:pb-0'
         }`}
       >
         {view === 'bookshelf' && (
@@ -860,7 +889,13 @@ export default function App() {
       {!hideOuterChrome && (
         <nav
           aria-label="Navigasi Utama Ponsel"
-          className="lg:hidden fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-50 no-print"
+          className={`lg:hidden fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 no-print transition-all duration-200 ${
+            tourOpen ? 'z-[45]' : 'z-40'
+          } ${
+            inputFocused && !tourOpen
+              ? 'translate-y-24 opacity-0 pointer-events-none'
+              : 'translate-y-0 opacity-100'
+          }`}
         >
           <div className="flex items-center gap-0.5 sm:gap-1 rounded-2xl bg-[#8B3D27] dark:bg-[#5E281A] px-2 py-1.5 shadow-[0_10px_28px_rgba(64,24,14,0.3)] border border-[#A04F37]/50">
             {DOCK_ITEMS.map((item) => {
