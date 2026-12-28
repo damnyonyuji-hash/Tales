@@ -1,0 +1,6 @@
+{
+  "name": "ForgeTales",
+  "description": "Ruang kerja lokal untuk penulis novel: wiki pribadi, penghubung alur dan kejadian, studio tulis Atelier, serta pembuat peta 2D/3D Atlas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
